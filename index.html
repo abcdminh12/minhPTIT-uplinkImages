@@ -17,6 +17,10 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"
+    ></script>
     <style>
       :root {
         --primary-color: #6c5ce7;
@@ -207,6 +211,7 @@
         font-weight: 700;
         font-size: 24px;
         background: var(--primary-gradient);
+        background-clip: text;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
       }
@@ -301,8 +306,9 @@
       }
 
       .btn-admin {
-        background: rgba(45, 52, 54, 0.1);
-        color: var(--text-color);
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
       }
       .btn-admin:hover {
         background: var(--text-color);
@@ -1130,6 +1136,7 @@
         font-size: 80px;
         margin-bottom: 20px;
         background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+        background-clip: text;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         filter: drop-shadow(0 0 20px rgba(108, 92, 231, 0.5));
@@ -1200,24 +1207,197 @@
       }
 
       .intro-description-box {
-        background: var(--glass-bg);
-        backdrop-filter: blur(15px);
-        padding: 30px;
-        border-radius: 20px;
-        max-width: 450px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+        padding: 40px;
+        border-radius: 30px;
+        max-width: 550px;
         width: 90%;
         text-align: center;
-        border: 1px solid var(--glass-border);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.5);
 
         opacity: 0;
-        transform: scale(0.9);
-        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transform: scale(0.9) translateY(20px);
+        transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        overflow: hidden;
       }
 
       #intro-popup-modal.active .intro-description-box {
         opacity: 1;
-        transform: scale(1);
+        transform: scale(1) translateY(0);
+      }
+
+      .intro-header {
+        margin-bottom: 20px;
+      }
+
+      .intro-logo-box {
+        font-size: 60px;
+        margin-bottom: 10px;
+
+        background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        animation: floatLogo 3s ease-in-out infinite;
+        filter: drop-shadow(0 10px 15px rgba(108, 92, 231, 0.3));
+      }
+
+      @keyframes floatLogo {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .intro-welcome-title {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 800;
+        color: #2d3436;
+        letter-spacing: -0.5px;
+      }
+
+      .intro-subtitle {
+        font-size: 14px;
+        color: #636e72;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        display: block;
+        margin-top: 5px;
+      }
+
+      .intro-desc-text {
+        color: #4b6584;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      .intro-features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 35px;
+      }
+
+      .feature-card {
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        padding: 15px 10px;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        cursor: default;
+      }
+
+      .feature-card:hover {
+        background: white;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .feat-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        font-size: 18px;
+      }
+
+      .feat-text {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .feat-text strong {
+        font-size: 13px;
+        color: #2d3436;
+        margin-bottom: 2px;
+      }
+
+      .feat-text span {
+        font-size: 11px;
+        color: #636e72;
+      }
+
+      .btn-start-modern {
+        background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        color: white;
+        border: none;
+        padding: 16px 40px;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 10px 25px rgba(108, 92, 231, 0.4);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-start-modern::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: 0.5s;
+      }
+
+      .btn-start-modern:hover {
+        transform: scale(1.05) translateY(-2px);
+        box-shadow: 0 15px 35px rgba(108, 92, 231, 0.5);
+        gap: 15px;
+      }
+
+      .btn-start-modern:hover::after {
+        left: 100%;
+      }
+
+      @media (max-width: 600px) {
+        .intro-features-grid {
+          grid-template-columns: 1fr;
+        }
+        .feature-card {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          padding: 10px 20px;
+          text-align: left;
+        }
+        .feat-icon {
+          margin: 0;
+        }
+        .btn-start-modern {
+          width: 100%;
+          justify-content: center;
+        }
       }
 
       .popup-closing .intro-description-box {
@@ -1329,6 +1509,1074 @@
         background-size: 20px 20px;
         z-index: 1;
       }
+      #btn-unmute {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(5px);
+        padding: 8px 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        display: none;
+        align-items: center;
+        gap: 8px;
+        z-index: 10001;
+        transition: 0.3s;
+      }
+      #btn-unmute:hover {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+
+      .hacker-overlay {
+        background: #000 !important;
+        overflow: hidden;
+
+        animation: hackerFadeIn 7.5s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      }
+
+      @keyframes hackerFadeIn {
+        0% {
+          opacity: 0;
+          visibility: visible;
+        }
+        100% {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+
+      #matrixCanvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        opacity: 0.3;
+      }
+
+      .cyber-modal {
+        position: relative;
+        z-index: 10;
+        width: 550px;
+        background: rgba(10, 10, 10, 0.9);
+        border: 1px solid #333;
+        box-shadow: 0 0 50px rgba(0, 255, 65, 0.2);
+        backdrop-filter: blur(10px);
+        padding: 2px;
+        clip-path: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 0 100%, 0 15%);
+        animation: modalEntry 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      @keyframes modalEntry {
+        0% {
+          transform: scaleY(0);
+          opacity: 0;
+        }
+        100% {
+          transform: scaleY(1);
+          opacity: 1;
+        }
+      }
+
+      .cyber-header {
+        background: linear-gradient(90deg, #001100, #003300);
+        padding: 15px 25px;
+        border-bottom: 2px solid #00ff41;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .glitch-text {
+        color: #00ff41;
+        font-family: "Courier New", monospace;
+        font-weight: 900;
+        font-size: 20px;
+        letter-spacing: 2px;
+        position: relative;
+        text-shadow: 2px 2px 0px #ff00ff;
+        animation: textGlitch 2s infinite;
+      }
+
+      .glitch-text::before,
+      .glitch-text::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #001100;
+      }
+      .glitch-text::before {
+        left: 2px;
+        text-shadow: -1px 0 #ff00c1;
+        clip: rect(44px, 450px, 56px, 0);
+        animation: glitch-anim 5s infinite linear alternate-reverse;
+      }
+      .glitch-text::after {
+        left: -2px;
+        text-shadow: -1px 0 #00fff9;
+        clip: rect(44px, 450px, 56px, 0);
+        animation: glitch-anim2 1s infinite linear alternate-reverse;
+      }
+
+      .cyber-id {
+        color: #008f11;
+        font-size: 10px;
+        font-family: monospace;
+      }
+
+      .cyber-body {
+        padding: 30px;
+        background: linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+
+      .status-log {
+        font-family: "Courier New", monospace;
+        color: #00ff41;
+        font-size: 12px;
+        height: 80px;
+        overflow: hidden;
+        margin-bottom: 20px;
+        opacity: 0.8;
+        border-left: 2px solid #00ff41;
+        padding-left: 10px;
+        overflow-y: auto;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+      }
+      .status-log p {
+        margin: 2px 0;
+      }
+      .status-log::-webkit-scrollbar {
+        display: none;
+      }
+
+      .input-zone {
+        position: relative;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 5px;
+      }
+
+      .prompt-sign {
+        color: #00ff41;
+        font-weight: bold;
+        margin-right: 10px;
+        font-family: monospace;
+        text-shadow: 0 0 5px #00ff41;
+      }
+
+      .cyber-input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: white;
+        font-family: "Courier New", monospace;
+        font-size: 18px;
+        outline: none;
+        letter-spacing: 3px;
+      }
+      .input-border {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        width: 0%;
+        background: #00ff41;
+        box-shadow: 0 0 10px #00ff41;
+        transition: width 0.3s;
+      }
+      .cyber-input:focus ~ .input-border {
+        width: 100%;
+      }
+
+      .cyber-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+      }
+
+      .cyber-btn {
+        background: transparent;
+        border: 1px solid #00ff41;
+        padding: 12px 30px;
+        color: #00ff41;
+        font-family: "Courier New", monospace;
+        font-weight: bold;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: 0.3s;
+        text-transform: uppercase;
+        clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+      }
+
+      .cyber-btn:hover {
+        background: #00ff41;
+        color: black;
+        box-shadow: 0 0 30px #00ff41;
+        text-shadow: none;
+      }
+
+      .btn-cancel {
+        border-color: #ff0055;
+        color: #ff0055;
+      }
+      .btn-cancel:hover {
+        background: #ff0055;
+        box-shadow: 0 0 30px #ff0055;
+      }
+
+      .scan-line {
+        width: 100%;
+        height: 5px;
+        background: rgba(0, 255, 65, 0.3);
+        position: absolute;
+        z-index: 20;
+        top: 0;
+        left: 0;
+        animation: scanline 3s linear infinite;
+        opacity: 0.3;
+        pointer-events: none;
+      }
+
+      .corner {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #00ff41;
+        z-index: 15;
+      }
+      .c-tl {
+        top: -2px;
+        left: -2px;
+        border-right: none;
+        border-bottom: none;
+      }
+      .c-tr {
+        top: -2px;
+        right: -2px;
+        border-left: none;
+        border-bottom: none;
+      }
+      .c-bl {
+        bottom: -2px;
+        left: -2px;
+        border-right: none;
+        border-top: none;
+      }
+      .c-br {
+        bottom: -2px;
+        right: -2px;
+        border-left: none;
+        border-top: none;
+      }
+
+      @keyframes scanline {
+        0% {
+          top: -5%;
+        }
+        100% {
+          top: 105%;
+        }
+      }
+
+      @keyframes glitch-anim {
+        0% {
+          clip: rect(12px, 9999px, 5px, 0);
+        }
+        50% {
+          clip: rect(44px, 9999px, 15px, 0);
+        }
+        100% {
+          clip: rect(3px, 9999px, 86px, 0);
+        }
+      }
+      @keyframes glitch-anim2 {
+        0% {
+          clip: rect(65px, 9999px, 100px, 0);
+        }
+        100% {
+          clip: rect(5px, 9999px, 20px, 0);
+        }
+      }
+
+      .access-denied .cyber-modal {
+        border-color: red;
+        box-shadow: 0 0 50px red;
+        animation: shake 0.5s;
+      }
+      .access-denied .glitch-text,
+      .access-denied .prompt-sign {
+        color: red;
+        text-shadow: 0 0 10px red;
+      }
+      .access-denied .input-border {
+        background: red;
+        box-shadow: 0 0 10px red;
+      }
+
+      .access-granted .cyber-modal {
+        border-color: #00ffff;
+        box-shadow: 0 0 80px #00ffff;
+      }
+      .access-granted .glitch-text {
+        color: #00ffff;
+        text-shadow: 0 0 20px #00ffff;
+      }
+
+      .btn-admin img {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+        border-radius: 15px;
+      }
+
+      .btn-admin:hover img {
+        filter: drop-shadow(0 0 5px #00ff41) drop-shadow(0 0 15px #00ff41);
+
+        transform: scale(1.15) rotate(5deg);
+      }
+
+      #hacker-transition-layer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: black;
+        z-index: 99999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+
+      .transition-text {
+        color: #00ff41;
+        font-family: "Courier New", monospace;
+        font-weight: bold;
+        font-size: 20px;
+        text-align: center;
+        text-shadow: 0 0 10px #00ff41;
+        animation: blinkText 0.1s infinite;
+      }
+      @keyframes blinkText {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      .crt-shutdown {
+        animation: turnOff 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+      }
+
+      .crt-boot-up {
+        animation: turnOn 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        transform-origin: center;
+      }
+
+      @keyframes turnOff {
+        0% {
+          transform: scale(1, 1);
+          filter: brightness(1);
+        }
+        40% {
+          transform: scale(1, 0.005);
+          filter: brightness(5);
+        }
+        100% {
+          transform: scale(0, 0);
+          filter: brightness(0);
+        }
+      }
+
+      @keyframes turnOn {
+        0% {
+          transform: scaleY(0.005) scaleX(0);
+          filter: brightness(5);
+          opacity: 0;
+        }
+        30% {
+          transform: scaleY(0.005) scaleX(1);
+          filter: brightness(5);
+          opacity: 1;
+        }
+        100% {
+          transform: scaleY(1) scaleX(1);
+          filter: brightness(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes shakeAndFlash {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+          transform: translateX(-5px);
+        }
+        20%,
+        40%,
+        60%,
+        80% {
+          transform: translateX(5px);
+        }
+      }
+
+      .input-error {
+        animation: shakeAndFlash 0.5s ease-in-out;
+        box-shadow: 0 0 15px #ff3333 !important;
+        border: 1px solid #ff3333 !important;
+      }
+
+      .input-error .input-border {
+        background: #ff3333 !important;
+        width: 100% !important;
+        box-shadow: 0 0 10px #ff3333;
+      }
+
+      .input-error input::placeholder {
+        color: #ff3333 !important;
+        opacity: 1;
+      }
+
+      @keyframes singularity {
+        0% {
+          transform: scale(1) rotate(0deg);
+          opacity: 1;
+          filter: brightness(1);
+        }
+
+        30% {
+          transform: scale(1.1) rotate(5deg);
+
+          background-color: #fff !important;
+          border-color: #00ffff !important;
+          box-shadow: 0 0 50px 20px rgba(0, 255, 255, 0.8) !important;
+
+          filter: brightness(3) contrast(2);
+        }
+
+        40% {
+          transform: scale(1.1) rotate(-5deg);
+        }
+
+        100% {
+          transform: scale(0) rotate(720deg);
+          opacity: 0;
+          filter: brightness(0);
+        }
+      }
+
+      .is-closing .cyber-modal {
+        animation: singularity 0.6s cubic-bezier(0.55, 0.085, 0.68, 0.53)
+          forwards !important;
+
+        overflow: hidden !important;
+      }
+
+      .is-closing .cyber-modal * {
+        opacity: 0 !important;
+        transition: none !important;
+      }
+
+      .is-closing {
+        animation: fadeOutOverlay 0.8s forwards !important;
+      }
+      @keyframes fadeOutOverlay {
+        0% {
+          opacity: 1;
+        }
+        60% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      #view-admin {
+        background-color: #000 !important;
+        background-image: linear-gradient(
+            rgba(0, 255, 65, 0.1) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px),
+          radial-gradient(circle at center, transparent 20%, #000 100%);
+        background-size: 30px 30px, 30px 30px, 100% 100%;
+        background-attachment: fixed;
+
+        font-family: "Courier New", "Consolas", monospace !important;
+        color: #00ff41 !important;
+        min-height: 100vh;
+        padding-bottom: 50px;
+      }
+
+      #view-admin * {
+        border-radius: 0 !important;
+        font-family: "Courier New", monospace !important;
+        box-sizing: border-box;
+      }
+
+      #view-admin .history-section-title {
+        background: rgba(0, 20, 0, 0.9) !important;
+        border: 1px solid #00ff41 !important;
+        border-left: 5px solid #00ff41 !important;
+        color: #00ff41 !important;
+        text-transform: uppercase;
+        text-shadow: 0 0 5px #00ff41;
+        padding: 15px !important;
+        margin-bottom: 30px !important;
+        box-shadow: 0 0 15px rgba(0, 255, 65, 0.1);
+      }
+
+      #view-admin .admin-card {
+        background: #000500 !important;
+        border: 1px solid #004400 !important;
+        box-shadow: none !important;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      #view-admin .admin-card:hover {
+        border-color: #00ff41 !important;
+        box-shadow: 0 0 20px rgba(0, 255, 65, 0.2) !important;
+        transform: translateY(-2px);
+      }
+
+      #view-admin .admin-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #00ff41;
+        opacity: 0.3;
+        animation: scanLine 2s linear infinite;
+      }
+      @keyframes scanLine {
+        0% {
+          top: 0;
+        }
+        100% {
+          top: 100%;
+        }
+      }
+
+      #view-admin .admin-card h3 {
+        color: #00ff41 !important;
+        font-weight: bold;
+        font-size: 14px;
+        text-transform: uppercase;
+      }
+      #view-admin .stat-value {
+        color: #fff !important;
+        text-shadow: 0 0 5px #fff;
+      }
+      #view-admin .admin-stat-row {
+        color: #00cc33 !important;
+        font-size: 11px;
+      }
+
+      #view-admin .storage-bar-bg {
+        background: #111 !important;
+        border: 1px solid #333 !important;
+        height: 10px !important;
+      }
+      #view-admin .storage-bar-fill {
+        background: #00ff41 !important;
+        box-shadow: 0 0 10px #00ff41;
+      }
+
+      #view-admin .admin-manager-box {
+        background: rgba(0, 0, 0, 0.95) !important;
+        border: 1px solid #00ff41 !important;
+        box-shadow: 0 0 20px rgba(0, 255, 65, 0.1) !important;
+        padding: 0 !important;
+      }
+      #view-admin .admin-manager-box h4 {
+        background: #002200 !important;
+        color: #00ff41 !important;
+        padding: 15px !important;
+        margin: 0 !important;
+        border-bottom: 1px solid #00ff41 !important;
+        text-transform: uppercase;
+      }
+      #view-admin .admin-controls {
+        background: #000 !important;
+        padding: 15px !important;
+        border-bottom: 1px dashed #004400 !important;
+      }
+
+      #view-admin .admin-controls button {
+        background: transparent !important;
+        border: 1px solid #00ff41 !important;
+        color: #00ff41 !important;
+        text-transform: uppercase;
+        font-weight: bold;
+        box-shadow: none !important;
+        transition: 0.2s;
+      }
+      #view-admin .admin-controls button:hover {
+        background: #00ff41 !important;
+        color: #000 !important;
+        box-shadow: 0 0 15px #00ff41;
+      }
+
+      #view-admin .admin-controls button.btn-clear,
+      #view-admin .admin-controls button.btn-delete-all {
+        border-color: #ff0000 !important;
+        color: #ff0000 !important;
+      }
+      #view-admin .admin-controls button.btn-clear:hover,
+      #view-admin .admin-controls button.btn-delete-all:hover {
+        background: #ff0000 !important;
+        color: #000 !important;
+        box-shadow: 0 0 15px #ff0000;
+      }
+
+      #view-admin .admin-controls button.btn-scan {
+        border-color: #ffff00 !important;
+        color: #ffff00 !important;
+      }
+      #view-admin .admin-controls button.btn-scan:hover {
+        background: #ffff00 !important;
+        color: #000 !important;
+      }
+
+      #view-admin select,
+      #view-admin input {
+        background: #000 !important;
+        color: #00ff41 !important;
+        border: 1px solid #00ff41 !important;
+        outline: none !important;
+      }
+
+      #view-admin .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #00ff41;
+      }
+      #view-admin th {
+        background: #002200 !important;
+        color: #00ff41 !important;
+        text-transform: uppercase;
+        border-bottom: 2px solid #00ff41 !important;
+        padding: 12px !important;
+      }
+      #view-admin td {
+        background: #000 !important;
+        color: #ccc !important;
+        border-bottom: 1px solid #003300 !important;
+        padding: 10px !important;
+        vertical-align: middle;
+      }
+
+      #view-admin tr:hover td {
+        background: #00ff41 !important;
+        color: #000 !important;
+        font-weight: bold;
+      }
+
+      #view-admin .admin-file-link {
+        color: #00ff41 !important;
+        text-decoration: none;
+      }
+      #view-admin tr:hover .admin-file-link {
+        color: #000 !important;
+      }
+
+      #view-admin .admin-table .btn-sm {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 5px !important;
+        font-size: 16px !important;
+        margin: 0 5px;
+        transition: transform 0.2s;
+      }
+
+      #view-admin .admin-table .btn-sm:hover {
+        transform: scale(1.3);
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      #view-admin .admin-table button[onclick*="rename"] i,
+      #view-admin .admin-table button:first-child i {
+        color: #ffff00 !important;
+        text-shadow: 0 0 5px #ffff00;
+      }
+      #view-admin tr:hover button[onclick*="rename"] i {
+        color: #000 !important;
+        text-shadow: none;
+      }
+
+      #view-admin .admin-table button[onclick*="delete"] i,
+      #view-admin .admin-table button:last-child i {
+        color: #ff0033 !important;
+        text-shadow: 0 0 8px #ff0033;
+      }
+      #view-admin tr:hover button[onclick*="delete"] i {
+        color: #000 !important;
+        text-shadow: none;
+      }
+
+      #view-admin input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ff0000;
+        background: #000;
+        cursor: pointer;
+        position: relative;
+        display: inline-block;
+        vertical-align: middle;
+        transition: all 0.2s ease;
+      }
+
+      #view-admin input[type="checkbox"]:checked {
+        background: #ff0000;
+        box-shadow: 0 0 10px #ff0000;
+      }
+
+      #view-admin input[type="checkbox"]:checked::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 2px;
+        width: 5px;
+        height: 10px;
+        border: solid rgb(255, 0, 0);
+        border-width: 0 3px 3px 0;
+        transform: rotate(45deg);
+      }
+
+      #view-admin input[type="checkbox"]:hover {
+        border-color: #fff;
+        box-shadow: 0 0 5px #ff0000;
+      }
+
+      #view-admin ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      #view-admin ::-webkit-scrollbar-track {
+        background: #000;
+        border-left: 1px solid #003300;
+      }
+      #view-admin ::-webkit-scrollbar-thumb {
+        background: #004400;
+        border: 1px solid #00ff41;
+      }
+      #view-admin ::-webkit-scrollbar-thumb:hover {
+        background: #00ff41;
+      }
+
+      #adminPreviewModal .modal-content {
+        background-color: #020a02 !important;
+
+        border: 2px solid #00ff41 !important;
+        border-radius: 0 !important;
+
+        box-shadow: 0 0 30px rgba(0, 255, 65, 0.2),
+          inset 0 0 20px rgba(0, 255, 65, 0.1) !important;
+
+        font-family: "Courier New", monospace !important;
+        color: #00ff41 !important;
+        position: relative;
+        overflow: hidden;
+      }
+
+      #adminPreviewModal .modal-content::before {
+        content: " ";
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: linear-gradient(
+            rgba(18, 16, 16, 0) 50%,
+            rgba(0, 0, 0, 0.25) 50%
+          ),
+          linear-gradient(
+            90deg,
+            rgba(255, 0, 0, 0.06),
+            rgba(0, 255, 0, 0.02),
+            rgba(0, 0, 255, 0.06)
+          );
+        z-index: 0;
+        background-size: 100% 2px, 3px 100%;
+        pointer-events: none;
+      }
+
+      #adminPreviewModal .modal-content > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      #adminPreviewTitle {
+        color: #00ff41 !important;
+        font-weight: bold;
+        text-transform: uppercase;
+        text-shadow: 0 0 5px #00ff41;
+        border-bottom: 1px dashed #004400;
+        padding-bottom: 15px;
+        margin-bottom: 20px !important;
+      }
+
+      #adminPreviewTitle::before {
+        content: "> TARGET_FILE: ";
+        opacity: 0.7;
+        font-size: 0.8em;
+      }
+
+      #adminPreviewModal .btn-close-modal {
+        background: transparent !important;
+        color: #ff0033 !important;
+        border: 1px solid #ff0033 !important;
+        border-radius: 0 !important;
+        width: 30px;
+        height: 30px;
+        top: 15px;
+        right: 15px;
+        opacity: 1;
+        transition: 0.2s;
+      }
+      #adminPreviewModal .btn-close-modal:hover {
+        background: #ff0033 !important;
+        color: #000 !important;
+        box-shadow: 0 0 15px #ff0033;
+        transform: rotate(90deg);
+      }
+
+      #adminPreviewFooter {
+        border-top: 1px dashed #004400 !important;
+        background: rgba(0, 0, 0, 0.5) !important;
+        padding-top: 20px !important;
+      }
+
+      #btnDeleteInModal {
+        background: #000 !important;
+        border: 1px solid #ff0033 !important;
+        color: #ff0033 !important;
+        font-family: "Courier New", monospace !important;
+        text-transform: uppercase;
+        border-radius: 0 !important;
+      }
+      #btnDeleteInModal:hover {
+        background: #ff0033 !important;
+        color: #000 !important;
+        box-shadow: 0 0 15px #ff0033;
+      }
+
+      #adminPreviewModal .btn-theme {
+        background: #000 !important;
+        border: 1px solid #00ff41 !important;
+        color: #00ff41 !important;
+        font-family: "Courier New", monospace !important;
+        text-transform: uppercase;
+        border-radius: 0 !important;
+      }
+      #adminPreviewModal .btn-theme:hover {
+        background: #00ff41 !important;
+        color: #000 !important;
+        box-shadow: 0 0 15px #00ff41;
+      }
+
+      #adminPreviewContent {
+        background: #000 !important;
+        border: 1px solid #003300 !important;
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #adminPreviewContent img,
+      #adminPreviewContent video {
+        border: 1px solid #00ff41 !important;
+        box-shadow: 0 0 10px rgba(0, 255, 65, 0.1);
+        background: #000;
+      }
+
+      .face-id-trigger {
+        text-align: center;
+        margin: 15px 0;
+        cursor: pointer;
+        color: #00ff41;
+        font-family: "Courier New", monospace;
+        font-weight: bold;
+        border: 1px dashed #004400;
+        padding: 10px;
+        transition: 0.3s;
+        letter-spacing: 1px;
+      }
+      .face-id-trigger:hover {
+        background: rgba(0, 255, 65, 0.1);
+        box-shadow: 0 0 15px #00ff41;
+        text-shadow: 0 0 5px #00ff41;
+        border-color: #00ff41;
+      }
+
+      #face-scan-box {
+        position: relative;
+        width: 100%;
+
+        height: 0;
+        background: #000;
+        border: 2px solid #00ff41;
+        margin-bottom: 20px;
+        overflow: hidden;
+        transition: height 0.5s ease;
+        display: block;
+      }
+
+      #face-scan-box.active {
+        height: 300px !important;
+        display: block !important;
+        opacity: 1 !important;
+      }
+
+      #webcam-feed {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        transform: scaleX(-1);
+
+        z-index: 1;
+        display: block !important;
+
+        filter: sepia(1) hue-rotate(90deg) saturate(1.5) contrast(1.2);
+      }
+
+      .scan-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        z-index: 10;
+
+        background: transparent;
+
+        box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.7);
+
+        pointer-events: none;
+      }
+
+      .scan-laser {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #00ff41;
+        box-shadow: 0 0 10px #00ff41;
+        animation: laserScan 2s infinite ease-in-out;
+        opacity: 0.8;
+      }
+      @keyframes laserScan {
+        0% {
+          top: 0%;
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          top: 100%;
+          opacity: 0;
+        }
+      }
+
+      .face-frame {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 150px;
+        height: 150px;
+        border: 1px solid rgba(0, 255, 65, 0.5);
+        box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+      }
+
+      .corner-f {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        border: 2px solid #00ff41;
+      }
+      .f-tl {
+        top: -2px;
+        left: -2px;
+        border-right: 0;
+        border-bottom: 0;
+      }
+      .f-tr {
+        top: -2px;
+        right: -2px;
+        border-left: 0;
+        border-bottom: 0;
+      }
+      .f-bl {
+        bottom: -2px;
+        left: -2px;
+        border-right: 0;
+        border-top: 0;
+      }
+      .f-br {
+        bottom: -2px;
+        right: -2px;
+        border-left: 0;
+        border-top: 0;
+      }
+
+      #scan-status {
+        position: absolute !important;
+        bottom: 20px !important;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: #00ff41;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        font-weight: 900;
+        text-shadow: 0 0 10px #00ff41, 0 0 5px #000;
+        z-index: 99999 !important;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 8px 0;
+        letter-spacing: 1px;
+        pointer-events: none;
+      }
     </style>
   </head>
   <body>
@@ -1338,6 +2586,10 @@
       </video>
 
       <div class="intro-content">
+        <div id="btn-unmute" onclick="enableSound(event)">
+          <i class="fa-solid fa-volume-xmark"></i> Bật tiếng
+        </div>
+
         <div class="intro-logo">
           <i class="fa-solid fa-cloud-arrow-up"></i>
         </div>
@@ -1361,42 +2613,63 @@
     </div>
     <div id="intro-popup-modal" class="modal-overlay" style="z-index: 9999">
       <div class="intro-description-box">
-        <div class="intro-logo" style="font-size: 50px; margin-bottom: 10px">
-          <i class="fa-solid fa-cloud-arrow-up"></i>
+        <div class="intro-header">
+          <div class="intro-logo-box">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <h2 class="intro-welcome-title">Upload Master</h2>
+          <span class="intro-subtitle">Cloud Storage Platform</span>
         </div>
-        <h2 style="margin: 0 0 10px; color: var(--primary-color)">
-          Chào mừng đến Upload Master
-        </h2>
-        <p class="intro-desc-text" style="color: var(--text-color)">
-          Nền tảng lưu trữ và chia sẻ tài nguyên tốc độ cao, bảo mật và hoàn
-          toàn miễn phí.
+
+        <p class="intro-desc-text">
+          Nền tảng lưu trữ và chia sẻ tài nguyên tốc độ cao. <br />
+          Bảo mật tuyệt đối, giao diện thân thiện và hoàn toàn miễn phí.
         </p>
 
-        <div class="intro-features">
-          <div
-            class="feature-item"
-            style="color: var(--text-color); border-color: var(--glass-border)"
-          >
-            <i class="fa-solid fa-bolt" style="color: #fdcb6e"></i> Tốc độ cao
+        <div class="intro-features-grid">
+          <div class="feature-card">
+            <div
+              class="feat-icon"
+              style="background: rgba(253, 203, 110, 0.15); color: #fdcb6e"
+            >
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div class="feat-text">
+              <strong>Tốc độ cao</strong>
+              <span>Server VIP</span>
+            </div>
           </div>
-          <div
-            class="feature-item"
-            style="color: var(--text-color); border-color: var(--glass-border)"
-          >
-            <i class="fa-solid fa-shield-halved" style="color: #00b894"></i> An
-            toàn
+
+          <div class="feature-card">
+            <div
+              class="feat-icon"
+              style="background: rgba(0, 184, 148, 0.15); color: #00b894"
+            >
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="feat-text">
+              <strong>An toàn</strong>
+              <span>Mã hóa 100%</span>
+            </div>
           </div>
-          <div
-            class="feature-item"
-            style="color: var(--text-color); border-color: var(--glass-border)"
-          >
-            <i class="fa-solid fa-infinity" style="color: #0984e3"></i> Không
-            giới hạn
+
+          <div class="feature-card">
+            <div
+              class="feat-icon"
+              style="background: rgba(9, 132, 227, 0.15); color: #0984e3"
+            >
+              <i class="fa-solid fa-infinity"></i>
+            </div>
+            <div class="feat-text">
+              <strong>Lưu trữ</strong>
+              <span>Không giới hạn</span>
+            </div>
           </div>
         </div>
 
-        <button class="btn-start" onclick="enterWebsite()">
-          Bắt đầu sử dụng <i class="fa-solid fa-arrow-right"></i>
+        <button class="btn-start-modern" onclick="enterWebsite()">
+          <span>Khám phá ngay</span>
+          <i class="fa-solid fa-arrow-right-long"></i>
         </button>
       </div>
     </div>
@@ -1404,27 +2677,79 @@
     <div id="snow-container"></div>
     <div id="toast-container"></div>
 
-    <div class="modal-overlay" id="adminPassModal">
-      <div class="modal-content" style="max-width: 400px; text-align: center">
-        <button class="btn-close-modal" onclick="closeAdminModal()">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <h3 style="color: var(--primary-color)">Yêu cầu quyền Admin</h3>
-        <p>Vui lòng nhập mật khẩu quản trị viên để tiếp tục.</p>
-        <input
-          type="password"
-          id="adminPassInput"
-          class="url-input"
-          placeholder="Nhập mật khẩu..."
-          style="text-align: center"
-        />
-        <button
-          class="btn btn-warehouse"
-          style="justify-content: center"
-          onclick="verifyAdmin()"
-        >
-          <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
-        </button>
+    <div class="modal-overlay hacker-overlay" id="adminPassModal">
+      <canvas id="matrixCanvas"></canvas>
+
+      <div class="cyber-modal">
+        <div class="cyber-header">
+          <div class="glitch-text" data-text="SYSTEM_ADMIN">SYSTEM_ADMIN</div>
+          <div class="cyber-id">ID: #884-XJ9</div>
+        </div>
+
+        <div class="cyber-body">
+          <div class="status-log" id="hackerLog"></div>
+
+          <div class="input-zone">
+            <span class="prompt-sign">root@host:~$</span>
+            <input
+              type="password"
+              id="adminPassInput"
+              class="cyber-input"
+              placeholder="INPUT_SECURITY_KEY"
+              autocomplete="off"
+            />
+            <div class="input-border"></div>
+          </div>
+          <div class="face-id-trigger" onclick="initFaceIDSystem()">
+            <i class="fa-solid fa-user-shield"></i> [ BIOMETRIC_SCAN_V2.0 ]
+          </div>
+
+          <div id="face-scan-box" class="hidden">
+            <video id="webcam-feed" autoplay playsinline muted></video>
+            <div class="scan-overlay">
+              <div class="scan-laser"></div>
+              <div class="face-frame">
+                <div class="corner-f f-tl"></div>
+                <div class="corner-f f-tr"></div>
+                <div class="corner-f f-bl"></div>
+                <div class="corner-f f-br"></div>
+              </div>
+              <div
+                id="scan-status"
+                style="
+                  position: absolute;
+                  bottom: 10px;
+                  width: 100%;
+                  text-align: center;
+                  color: #00ff41;
+                  font-family: monospace;
+                  font-weight: bold;
+                  z-index: 20;
+                  background: rgba(0, 0, 0, 0.5);
+                  padding: 5px 0;
+                "
+              >
+                ĐANG KHỞI ĐỘNG...
+              </div>
+            </div>
+          </div>
+
+          <div class="cyber-actions">
+            <button class="cyber-btn" onclick="verifyAdmin()">
+              <span class="btn-content">INJECT_CODE</span>
+              <span class="btn-glitch"></span>
+            </button>
+            <button class="cyber-btn btn-cancel" onclick="closeAdminModal()">
+              <span class="btn-content">DISCONNECT</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="corner c-tl"></div>
+        <div class="corner c-tr"></div>
+        <div class="corner c-bl"></div>
+        <div class="corner c-br"></div>
+        <div class="scan-line"></div>
       </div>
     </div>
 
@@ -1534,8 +2859,18 @@
             class="btn btn-admin btn-icon-only"
             onclick="openAdminModal()"
             title="Admin Mode"
+            style="padding: 0; overflow: hidden"
           >
-            <i class="fa-solid fa-user-shield"></i>
+            <img
+              src="logo (1).png"
+              alt="Admin Logo"
+              style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+              "
+            />
           </button>
 
           <button
@@ -1791,8 +3126,16 @@
         </div>
       </div>
     </div>
+    <div id="hacker-transition-layer">
+      <div class="transition-glitch"></div>
+      <div class="transition-text">
+        CHÀO MỪNG ADMIN<br />
+        LOADING ADMIN_KERNEL...
+      </div>
+    </div>
 
     <script>
+      // const API_URL = "http://localhost:3000";
       const API_URL = "";
 
       const fileInput = document.getElementById("fileInput");
@@ -1865,37 +3208,205 @@
         }
       }
 
+      let matrixInterval;
+
+      function startMatrixRain() {
+        const canvas = document.getElementById("matrixCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const katakana =
+          "アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const latin = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const nums = "0123456789";
+        const alphabet = katakana + latin + nums;
+
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const rainDrops = [];
+
+        for (let x = 0; x < columns; x++) {
+          rainDrops[x] = 1;
+        }
+
+        const draw = () => {
+          ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = "#0F0";
+          ctx.font = fontSize + "px monospace";
+
+          for (let i = 0; i < rainDrops.length; i++) {
+            const text = alphabet.charAt(
+              Math.floor(Math.random() * alphabet.length)
+            );
+            ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+            if (
+              rainDrops[i] * fontSize > canvas.height &&
+              Math.random() > 0.975
+            ) {
+              rainDrops[i] = 0;
+            }
+            rainDrops[i]++;
+          }
+        };
+        clearInterval(matrixInterval);
+        matrixInterval = setInterval(draw, 30);
+      }
+
+      function typeWriterLog() {
+        const logBox = document.getElementById("hackerLog");
+        if (!logBox) return;
+        logBox.innerHTML = "";
+        const lines = [
+          "> INITIALIZING BRUTE FORCE PROTOCOL...",
+          "> BYPASSING FIREWALL... [SUCCESS]",
+          "> ESTABLISHING SECURE CONNECTION...",
+          "> WAITING FOR ROOT KEY...",
+        ];
+
+        let i = 0;
+        let lineIndex = 0;
+
+        function typeLine() {
+          if (lineIndex < lines.length) {
+            const p = document.createElement("p");
+            p.innerText = lines[lineIndex];
+            logBox.appendChild(p);
+            lineIndex++;
+            setTimeout(typeLine, 400);
+          }
+        }
+        typeLine();
+      }
+
       function openAdminModal() {
-        adminPassModal.style.display = "flex";
-        adminPassInput.value = "";
-        adminPassInput.focus();
+        const modal = document.getElementById("adminPassModal");
+        modal.style.display = "flex";
+
+        modal.classList.remove("access-denied", "access-granted");
+        document
+          .querySelector(".glitch-text")
+          .setAttribute("data-text", "SYSTEM_ADMIN");
+        document.querySelector(".glitch-text").innerText = "SYSTEM_ADMIN";
+
+        document.getElementById("adminPassInput").value = "";
+        document.getElementById("adminPassInput").focus();
+
+        startMatrixRain();
+        typeWriterLog();
       }
 
       function closeAdminModal() {
-        adminPassModal.style.display = "none";
+        const modal = document.getElementById("adminPassModal");
+        const title = document.querySelector(".glitch-text");
 
-        const loginBtn = document.querySelector(
-          "#adminPassModal .btn-warehouse"
-        );
-        if (loginBtn) {
-          loginBtn.disabled = false;
-          loginBtn.innerHTML =
-            '<i class="fa-solid fa-right-to-bracket"></i> Đăng nhập';
-        }
+        try {
+          if (title) {
+            if (typeof runTextScramble === "function") {
+              runTextScramble(title, "GOODBYE_ADMIN...", 20);
+            } else {
+              title.innerText = "GOODBYE_ADMIN...";
+            }
+
+            title.style.color = "#00ffff";
+            title.style.textShadow = "0 0 15px #00ffff";
+          }
+        } catch (e) {}
+
+        modal.classList.add("is-closing");
+
+        setTimeout(() => {
+          modal.style.display = "none";
+          modal.classList.remove("is-closing");
+
+          if (typeof matrixInterval !== "undefined")
+            clearInterval(matrixInterval);
+          const logBox = document.getElementById("hackerLog");
+          if (logBox) logBox.innerHTML = "";
+
+          if (title) {
+            title.style.color = "";
+            title.style.textShadow = "";
+            title.innerText = "SYSTEM_ADMIN";
+          }
+        }, 600);
       }
 
       async function verifyAdmin() {
-        const pass = adminPassInput.value;
-        if (!pass) return showToast("Vui lòng nhập mật khẩu", "error");
+        const passInput = document.getElementById("adminPassInput");
+        const pass = passInput.value;
+        const modal = document.getElementById("adminPassModal");
+        const logBox = document.getElementById("hackerLog");
+        const loginBtn = document.querySelector(".cyber-btn");
 
-        const loginBtn = document.querySelector(
-          "#adminPassModal .btn-warehouse"
-        );
-        const originalText =
-          '<i class="fa-solid fa-right-to-bracket"></i> Đăng nhập';
+        const originalBtnText =
+          '<span class="btn-content">INJECT_CODE</span><span class="btn-glitch"></span>';
 
-        loginBtn.innerHTML =
-          '<i class="fa-solid fa-spinner fa-spin"></i> Đang xác thực...';
+        const inputZone =
+          passInput.closest(".input-zone") ||
+          document.querySelector(".input-zone");
+
+        const triggerShake = () => {
+          if (inputZone) {
+            inputZone.classList.remove("input-error");
+
+            void inputZone.offsetWidth;
+
+            inputZone.classList.add("input-error");
+
+            passInput.focus();
+
+            setTimeout(() => {
+              inputZone.classList.remove("input-error");
+            }, 500);
+          }
+        };
+
+        const printLog = (text, color = "#00ff41") => {
+          const p = document.createElement("p");
+          p.innerText = `> ${text}`;
+          p.style.color = color;
+          p.style.textShadow = `0 0 5px ${color}`;
+          p.style.whiteSpace = "nowrap";
+          p.style.overflow = "hidden";
+          logBox.appendChild(p);
+          logBox.scrollTop = logBox.scrollHeight;
+
+          setTimeout(() => {
+            const originalLength = p.innerText.length;
+            const matrixChars =
+              "アイウエオカキクケコ0123456789XXXXZZZZ####////====----....::::";
+            let steps = 0;
+            const glitchInterval = setInterval(() => {
+              let scrambledStr = "> ";
+              for (let i = 0; i < originalLength - 2; i++) {
+                scrambledStr += matrixChars.charAt(
+                  Math.floor(Math.random() * matrixChars.length)
+                );
+              }
+              p.innerText = scrambledStr;
+              p.style.color = Math.random() > 0.7 ? "#ffffff" : color;
+              steps++;
+              if (steps >= 12) {
+                clearInterval(glitchInterval);
+                p.remove();
+              }
+            }, 50);
+          }, 5000);
+        };
+
+        if (!pass) {
+          printLog("ERROR: NULL_INPUT_EXCEPTION", "#ff3333");
+          triggerShake();
+          return;
+        }
+
+        loginBtn.innerHTML = '<span class="btn-content">DECRYPTING...</span>';
         loginBtn.disabled = true;
 
         try {
@@ -1907,54 +3418,80 @@
           const json = await res.json();
 
           if (json.success) {
-            currentAdminToken = pass;
+            modal.classList.add("access-granted");
+            document.querySelector(".glitch-text").innerText = "ACCESS_GRANTED";
+            printLog("HASH MATCHED. KEY ACCEPTED.", "#00ffff");
 
-            closeAdminModal();
+            localStorage.setItem("realAdminPass", pass);
 
-            loginBtn.disabled = false;
-            loginBtn.innerHTML = originalText;
+            setTimeout(() => {
+              closeAdminModal();
+              runHackerTransition(() => {
+                currentAdminToken = pass;
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = originalBtnText;
 
-            if (serverSelect.options.length > 0) {
-              adminServerSelect.innerHTML = serverSelect.innerHTML;
-              adminServerSelect.value = serverSelect.value;
-            }
-
-            document.querySelector(".btn-admin").style.display = "none";
-            document.querySelector(".btn-warehouse").style.display = "none";
-            document.querySelector(".btn-export").style.display = "none";
-
-            switchView("admin");
-            showToast("Đã xác thực quyền Admin!", "success");
+                if (serverSelect.options.length > 0) {
+                  adminServerSelect.innerHTML = serverSelect.innerHTML;
+                  adminServerSelect.value = serverSelect.value;
+                }
+                document.querySelector(".btn-admin").style.display = "none";
+                document.querySelector(".btn-warehouse").style.display = "none";
+                document.querySelector(".btn-export").style.display = "none";
+                switchView("admin");
+              });
+            }, 1000);
           } else {
-            showToast("Mật khẩu không chính xác!", "error");
-            loginBtn.disabled = false;
-            loginBtn.innerHTML = originalText;
+            throw new Error("WRONG_PASSWORD");
           }
         } catch (e) {
-          showToast("Lỗi kết nối Server", "error");
+          modal.classList.add("access-denied");
+
+          let errorMsg = "ACCESS DENIED: WRONG KEY.";
+          if (e.message !== "WRONG_PASSWORD") {
+            errorMsg = "CRITICAL: SERVER UNREACHABLE.";
+          }
+
+          printLog(errorMsg, "#ff3333");
+
+          triggerShake();
+
           loginBtn.disabled = false;
-          loginBtn.innerHTML = originalText;
+          loginBtn.innerHTML = '<span class="btn-content">RETRY</span>';
+          passInput.value = "";
+
+          setTimeout(() => {
+            modal.classList.remove("access-denied");
+          }, 500);
         }
       }
 
+      document
+        .getElementById("adminPassInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") verifyAdmin();
+        });
+
       function exitAdmin() {
-        currentAdminToken = "";
+        runHackerTransition(() => {
+          currentAdminToken = "";
+          localStorage.removeItem("adminToken");
 
-        localStorage.removeItem("adminToken");
+          document.querySelector(".btn-admin").style.display = "flex";
+          document.querySelector(".btn-warehouse").style.display = "flex";
+          document.querySelector(".btn-export").style.display = "flex";
 
-        document.querySelector(".btn-admin").style.display = "flex";
-        document.querySelector(".btn-warehouse").style.display = "flex";
-        document.querySelector(".btn-export").style.display = "flex";
+          const loginBtn = document.querySelector("#adminPassModal .cyber-btn");
+          if (loginBtn) {
+            loginBtn.disabled = false;
+            loginBtn.innerHTML =
+              '<span class="btn-content">INJECT_CODE</span><span class="btn-glitch"></span>';
+          }
 
-        const loginBtn = document.querySelector(
-          "#adminPassModal .btn-warehouse"
-        );
-        loginBtn.disabled = false;
-        loginBtn.innerHTML =
-          '<i class="fa-solid fa-right-to-bracket"></i> Đăng nhập';
+          switchView("upload");
 
-        switchView("upload");
-        showToast("Đã thoát chế độ Admin");
+          showToast("DISCONNECTED.", "success");
+        });
       }
 
       async function loadAdminData() {
@@ -2112,14 +3649,15 @@
             <td>
                 <button class="btn btn-theme btn-sm" onclick="renameFile('${
                   file.public_id
-                }', '${displayName.replace(/'/g, "\\'")}')">
-                   <i class="fa-solid fa-pen-to-square"></i>
-                </button>
-                <button class="btn btn-clear btn-sm" onclick="deleteSingleFile('${
-                  file.public_id
-                }')">
-                   <i class="fa-solid fa-trash"></i>
-                </button>
+                }', '${displayName.replace(/'/g, "\\'")}')" title="Đổi tên">
+        <i class="fa-solid fa-pen-to-square"></i>
+    </button>
+    
+    <button class="btn btn-clear btn-sm" onclick="deleteSingleFile('${
+      file.public_id
+    }')" title="Xóa vĩnh viễn">
+        <i class="fa-solid fa-trash"></i>
+    </button>
             </td>
           `;
           tbody.appendChild(tr);
@@ -2131,22 +3669,29 @@
         if (!file) return;
 
         adminPreviewTitle.innerText = file.filename || file.public_id;
+
         adminPreviewContent.innerHTML =
-          '<div class="spinner" style="border-color:var(--primary-color); border-top-color:transparent; margin: 50px auto;"></div>';
+          '<div style="text-align:center; color:#00ff41; padding:50px;">' +
+          '<i class="fa-solid fa-terminal fa-fade fa-2x"></i><br><br>' +
+          "DECODING_BINARY_DATA..." +
+          "</div>";
 
         const btnDelete = document.getElementById("btnDeleteInModal");
+        btnDelete.innerHTML =
+          '<i class="fa-solid fa-trash-can"></i> DESTROY_FILE';
+
         btnDelete.onclick = async () => {
           if (
             confirm(
-              `Bạn chắc chắn muốn xóa vĩnh viễn file: ${
+              `WARNING: PERMANENT DELETION DETECTED.\nTarget: ${
                 file.filename || file.public_id
-              }?`
+              }\nProceed?`
             )
           ) {
             const success = await performDeleteInModal(file.public_id);
             if (success) {
               closeAdminPreview();
-              showToast("Đã xóa file thành công!");
+              showToast("FILE_ELIMINATED.", "success");
             }
           }
         };
@@ -2156,14 +3701,30 @@
         const link = file.secure_url;
 
         if (type === "image") {
-          previewHtml = `<img src="${link}" class="modal-img-preview" style="max-height: 70vh; max-width: 100%; object-fit: contain; border-radius: 8px;"/>`;
+          previewHtml = `
+            <div class="crt-frame">
+                <img src="${link}" class="modal-img-preview" 
+                     style="max-height: 60vh; max-width: 100%; object-fit: contain; filter: contrast(1.2) brightness(1.1);" />
+            </div>`;
         } else if (type === "video") {
-          previewHtml = `<video src="${link}" controls width="100%" height="400" style="border-radius:12px; background:black;"></video>`;
+          previewHtml = `
+            <div class="crt-frame">
+                <video src="${link}" controls width="100%" height="400" 
+                       style="background:black; filter: contrast(1.1);"></video>
+            </div>`;
         } else {
-          previewHtml = `<div style="padding: 40px; color: white;"><i class="fa-solid fa-file-zipper fa-4x"></i><p>Không hỗ trợ xem trước.</p></div>`;
+          previewHtml = `
+            <div class="crt-frame" style="padding: 40px; text-align: center; color: #00ff41;">
+                <i class="fa-solid fa-file-code fa-4x"></i>
+                <p style="margin-top:20px;">BINARY_DATA_ONLY</p>
+                <p style="font-size:12px; opacity:0.7;">[NO_PREVIEW_AVAILABLE]</p>
+            </div>`;
         }
 
-        adminPreviewContent.innerHTML = previewHtml;
+        setTimeout(() => {
+          adminPreviewContent.innerHTML = previewHtml;
+        }, 300);
+
         adminPreviewModal.style.display = "flex";
       }
 
@@ -2188,6 +3749,11 @@
             adminFilesCache = adminFilesCache.filter(
               (f) => f.public_id !== fileId
             );
+
+            globalUsedBytes = calculateRealTotalBytes(adminFilesCache);
+            updateStorageVisual();
+            adminStatusMsg.innerHTML = `Tổng số file: ${adminFilesCache.length}`;
+
             return true;
           } else {
             alert("Lỗi: " + data.message);
@@ -2268,6 +3834,11 @@
             adminFilesCache = adminFilesCache.filter(
               (f) => f.public_id !== fileId
             );
+
+            globalUsedBytes = calculateRealTotalBytes(adminFilesCache);
+            updateStorageVisual();
+            adminStatusMsg.innerHTML = `Tổng số file: ${adminFilesCache.length}`;
+
             showToast("Đã xóa file.");
           } else {
             showToast("Lỗi: " + data.message, "error");
@@ -2922,6 +4493,11 @@
 
             increaseUploadCount();
 
+            if (json.data && json.data.bytes) {
+              globalUsedBytes += parseInt(json.data.bytes);
+              updateStorageVisual();
+            }
+
             let lifetime =
               parseInt(localStorage.getItem("lifetimeUploadCount") || 0) + 1;
 
@@ -2930,7 +4506,6 @@
             const elCountUploaded = document.getElementById("count-uploaded");
             if (elCountUploaded) {
               elCountUploaded.innerText = lifetime;
-
               elCountUploaded.style.color = "var(--success-color)";
               setTimeout(() => {
                 elCountUploaded.style.color = "var(--text-color)";
@@ -2955,7 +4530,6 @@
           showToast("Lỗi kết nối Server!", "error");
         } finally {
           loadingBox.style.display = "none";
-          loadStats(true);
         }
       }
 
@@ -3336,6 +4910,9 @@
               );
             });
 
+            globalUsedBytes = calculateRealTotalBytes(adminFilesCache);
+            updateStorageVisual();
+
             document.getElementById("selectAllCheckbox").checked = false;
             updateDeleteMultiBtn();
 
@@ -3356,15 +4933,33 @@
         const introOverlay = document.getElementById("intro-overlay");
         const popupModal = document.getElementById("intro-popup-modal");
         const video = document.getElementById("intro-video");
+        const btnUnmute = document.getElementById("btn-unmute");
 
         if (sessionStorage.getItem("hasVisited") === "true") {
-          if (introOverlay) introOverlay.style.display = "none";
+          if (introOverlay) {
+            introOverlay.style.display = "none";
+            introOverlay.style.opacity = "0";
+            introOverlay.style.visibility = "hidden";
+          }
           if (popupModal) popupModal.style.display = "none";
+          if (video) video.pause();
           return;
         }
 
         if (video) {
-          video.play().catch(() => {});
+          video.muted = false;
+
+          var promise = video.play();
+
+          if (promise !== undefined) {
+            promise
+              .then((_) => {})
+              .catch((error) => {
+                video.muted = true;
+                video.play();
+                if (btnUnmute) btnUnmute.style.display = "flex";
+              });
+          }
 
           video.addEventListener("ended", () => {
             closeIntroAndShowPopup();
@@ -3404,7 +4999,6 @@
 
         setTimeout(() => {
           popupModal.style.display = "none";
-
           popupModal.classList.remove("active", "popup-closing");
         }, 400);
       }
@@ -3453,6 +5047,529 @@
           if (file.bytes) total += parseInt(file.bytes);
         });
         return total;
+      }
+
+      function enableSound(e) {
+        e.stopPropagation();
+        const video = document.getElementById("intro-video");
+        video.muted = false;
+        video.play();
+
+        const btn = document.getElementById("btn-unmute");
+        btn.innerHTML = '<i class="fa-solid fa-volume-high"></i> Đã bật';
+        btn.style.opacity = "0";
+        setTimeout(() => (btn.style.display = "none"), 500);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const video = document.getElementById("intro-video");
+        const btnUnmute = document.getElementById("btn-unmute");
+
+        if (video) {
+          video.muted = false;
+
+          var playPromise = video.play();
+
+          if (playPromise !== undefined) {
+            playPromise
+              .then((_) => {
+                console.log("Autoplay có tiếng thành công!");
+              })
+              .catch((error) => {
+                console.log(
+                  "Autoplay bị chặn, chuyển sang chế độ Mute + Nút bấm"
+                );
+                video.muted = true;
+                video.play();
+
+                if (btnUnmute) {
+                  btnUnmute.style.display = "flex";
+
+                  btnUnmute.style.opacity = "0";
+                  setTimeout(() => (btnUnmute.style.opacity = "1"), 100);
+                }
+              });
+          }
+
+          video.addEventListener("ended", () => {
+            closeIntroAndShowPopup();
+          });
+        }
+      });
+
+      function runHackerTransition(onScreenBlackCallback) {
+        const layer = document.getElementById("hacker-transition-layer");
+        const appContainer = document.querySelector(".container");
+
+        layer.style.display = "flex";
+
+        if (appContainer) appContainer.classList.add("crt-shutdown");
+
+        setTimeout(() => {
+          if (onScreenBlackCallback) onScreenBlackCallback();
+
+          if (appContainer) {
+            appContainer.classList.remove("crt-shutdown");
+            appContainer.classList.add("crt-boot-up");
+          }
+
+          layer.style.display = "none";
+
+          setTimeout(() => {
+            if (appContainer) appContainer.classList.remove("crt-boot-up");
+          }, 800);
+        }, 1500);
+      }
+
+      const ADMIN_FACE_KEY = [
+        [
+          -0.08807432651519775, 0.08246639370918274, 0.010710716247558594,
+          -0.075450100004673, -0.14279167354106903, 0.0034165694378316402,
+          -0.04397345334291458, -0.13743630051612854, 0.12225391715765,
+          -0.037081800401210785, 0.23356382548809052, -0.04222608730196953,
+          -0.2155953347682953, -0.11140173673629761, -0.022751834243535995,
+          0.13154135644435883, -0.17016755044460297, -0.1850268542766571,
+          -0.028764404356479645, 0.003658815287053585, 0.0352700799703598,
+          0.011309728026390076, -0.008186506107449532, 0.07013285905122757,
+          -0.16054853796958923, -0.3396161198616028, -0.09198988229036331,
+          -0.08757087588310242, 0.03574569895863533, -0.00834580883383751,
+          -0.0613839253783226, 0.05489133298397064, -0.1473022699356079,
+          -0.048766396939754486, 0.11323444545269012, 0.08135328441858292,
+          -0.023698560893535614, -0.07088476419448853, 0.19123809039592743,
+          -0.03170146048069, -0.26461535692214966, 0.009804092347621918,
+          0.1075470894575119, 0.2342398464679718, 0.21361355483531952,
+          0.10310883820056915, 0.023606661707162857, -0.10795272141695023,
+          0.13013657927513123, -0.13575080037117004, 0.06011746823787689,
+          0.18332450091838837, 0.08580243587493896, 0.049917690455913544,
+          -0.05674828588962555, -0.23191064596176147, 0.020171435549855232,
+          0.10416390746831894, -0.19435222446918488, 0.002122533740475774,
+          0.050908446311950684, -0.14227323234081268, 0.016162365674972534,
+          -0.04798223450779915, 0.2550186812877655, 0.08947168290615082,
+          -0.12967702746391296, -0.1878902167081833, 0.1454242765903473,
+          -0.19215883314609528, -0.06937127560377121, 0.05070645734667778,
+          -0.20240946114063263, -0.18024832010269165, -0.3156251311302185,
+          -0.006746884435415268, 0.39021313190460205, 0.14343824982643127,
+          -0.16524241864681244, 0.05689190700650215, -0.025910155847668648,
+          0.05866919457912445, 0.1142188161611557, 0.16176307201385498,
+          -0.07370047271251678, 0.02651354856789112, -0.1154433861374855,
+          -0.05221448093652725, 0.2596544027328491, -0.03528182581067085,
+          -0.055945027619600296, 0.22623217105865479, -0.0058510322123765945,
+          0.09834598004817963, 0.07188685238361359, 0.015415962785482407,
+          -0.06631343066692352, -0.002687874250113964, -0.11155804246664047,
+          -0.016431188210844994, -0.0068480996415019035, -0.01668907329440117,
+          0.07877323776483536, 0.14562411606311798, -0.15616852045059204,
+          0.11140606552362442, -0.0005751277785748243, 0.07367268204689026,
+          -0.035463061183691025, -0.027979673817753792, -0.04931057244539261,
+          -0.09067199379205704, 0.1412409245967865, -0.2177533060312271,
+          0.22462095320224762, 0.15196217596530914, 0.13324669003486633,
+          0.1663268804550171, 0.16927918791770935, 0.0395946130156517,
+          -0.010285106487572193, -0.03644142299890518, -0.16432496905326843,
+          0.006338605657219887, 0.09401091933250427, -0.07828472554683685,
+          0.1964726746082306, 0.037269268184900284,
+        ],
+        [
+          -0.1391647756099701, 0.07687031477689743, -0.004538464359939098,
+          -0.13549277186393738, -0.15640310943126678, -0.007550964597612619,
+          -0.050537269562482834, -0.10501167923212051, 0.16189676523208618,
+          -0.050546325743198395, 0.21191275119781494, -0.022430019453167915,
+          -0.15815886855125427, -0.14550858736038208, -0.02703571505844593,
+          0.13685917854309082, -0.19009971618652344, -0.21083274483680725,
+          0.00760223250836134, -0.001284717582166195, 0.07449483871459961,
+          -0.023434428498148918, -0.010254809632897377, 0.12162946909666061,
+          -0.16930240392684937, -0.3426029682159424, -0.05718162655830383,
+          -0.08530163019895554, 0.028001319617033005, -0.010368878953158855,
+          0.012327512726187706, 0.08000913262367249, -0.19398759305477142,
+          -0.01739376224577427, 0.053583428263664246, 0.1168530136346817,
+          0.019390380010008812, 0.02611890435218811, 0.15022467076778412,
+          -0.032631196081638336, -0.29771557450294495, 0.04124060273170471,
+          0.0857679471373558, 0.21273770928382874, 0.21456503868103027,
+          0.0772847905755043, 0.03917377442121506, -0.07875177264213562,
+          0.1272665411233902, -0.1346660554409027, 0.04550158232450485,
+          0.16514664888381958, 0.13947667181491852, 0.004614425357431173,
+          -0.0234515480697155, -0.1901380568742752, 0.015708114951848984,
+          0.12439259886741638, -0.17976102232933044, 0.01832103542983532,
+          0.06030288711190224, -0.12234044075012207, 0.014423255808651447,
+          -0.058133747428655624, 0.20595203340053558, 0.06810898333787918,
+          -0.12880495190620422, -0.20118968188762665, 0.13586154580116272,
+          -0.1969127207994461, -0.07246222347021103, 0.1197172999382019,
+          -0.12560603022575378, -0.158911794424057, -0.3077494204044342,
+          0.000022474676370620728, 0.36415085196495056, 0.1430746614933014,
+          -0.19191451370716095, 0.040133412927389145, -0.023551911115646362,
+          0.0608217790722847, 0.06446850299835205, 0.12003593146800995,
+          -0.09574247896671295, 0.03364372253417969, -0.1427677422761917,
+          -0.08254659175872803, 0.2166280895471573, 0.02839980646967888,
+          0.007336778566241264, 0.2297840416431427, 0.03724081069231033,
+          0.09484529495239258, 0.03646149858832359, 0.03405722603201866,
+          -0.0806780606508255, 0.026269719004631042, -0.09136524051427841,
+          -0.009068336337804794, -0.08318756520748138, -0.0325516052544117,
+          0.04071272164583206, 0.08772004395723343, -0.17547504603862762,
+          0.1653209626674652, -0.03771890699863434, 0.06819237023591995,
+          -0.10223662853240967, 0.054863590747117996, -0.008152882568538189,
+          -0.06759075820446014, 0.10529671609401703, -0.2211119681596756,
+          0.17682933807373047, 0.1683698445558548, 0.11691443622112274,
+          0.17086344957351685, 0.15319126844406128, 0.05301636457443237,
+          -0.038550227880477905, -0.04880784451961517, -0.13435980677604675,
+          -0.004360394086688757, 0.0640626773238182, -0.16171428561210632,
+          0.16668961942195892, 0.04614995792508125,
+        ],
+      ];
+
+      let faceStream = null;
+      let isModelsLoaded = false;
+
+      async function initFaceIDSystem() {
+        const scanBox = document.getElementById("face-scan-box");
+        const video = document.getElementById("webcam-feed");
+        const btnTrigger = document.querySelector(".face-id-trigger");
+        const status = document.getElementById("scan-status");
+
+        console.log(">>> KHỞI ĐỘNG HỆ THỐNG...");
+        btnTrigger.style.display = "none";
+        scanBox.classList.remove("hidden");
+        scanBox.classList.add("active");
+
+        video.style.display = "block";
+        video.style.opacity = "1";
+
+        status.innerText = "ĐANG KẾT NỐI CAMERA...";
+        status.style.color = "yellow";
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+          });
+          video.srcObject = stream;
+
+          await new Promise((resolve) => {
+            video.onloadedmetadata = () => {
+              video.play();
+              resolve();
+            };
+          });
+
+          status.innerText = "CAMERA ONLINE. ĐANG TẢI AI...";
+          status.style.color = "#00ff41";
+
+          if (!isModelsLoaded) {
+            const MODEL_URL =
+              "https://justadudewhohacks.github.io/face-api.js/models";
+            await Promise.all([
+              faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL),
+              faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+              faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL),
+            ]);
+            isModelsLoaded = true;
+            console.log(">>> AI Models Loaded!");
+          }
+
+          status.innerText = "HỆ THỐNG ĐÃ SẴN SÀNG. ĐANG QUÉT...";
+
+          if (
+            typeof ADMIN_FACE_KEY === "undefined" ||
+            ADMIN_FACE_KEY.length === 0
+          ) {
+            runModeGetFaceData(video);
+          } else {
+            runModeSecurityCheck(video);
+          }
+        } catch (err) {
+          console.error("LỖI CAMERA:", err);
+          status.innerText = "LỖI: " + err.name;
+          status.style.color = "red";
+
+          alert(
+            "Không bật được Camera!\nLý do: " +
+              err.message +
+              "\n\nHãy đảm bảo bạn đang chạy trên Localhost hoặc HTTPS."
+          );
+
+          setTimeout(() => {
+            stopCamera();
+          }, 3000);
+        }
+      }
+
+      async function runModeGetFaceData(video) {
+        const status = document.getElementById("scan-status");
+        status.innerText = "CHẾ ĐỘ CÀI ĐẶT: GIỮ YÊN MẶT TRONG 3 GIÂY...";
+        status.style.color = "#00ff41";
+
+        const detection = await faceapi
+          .detectSingleFace(video)
+          .withFaceLandmarks()
+          .withFaceDescriptor();
+
+        if (detection) {
+          const descriptorArray = Array.from(detection.descriptor);
+          const descriptorString = JSON.stringify(descriptorArray);
+
+          status.innerText = "XONG! ĐÃ XUẤT MÃ RA CONSOLE (F12)";
+          status.style.color = "#00ffff";
+
+          console.log("==============================================");
+          console.log(
+            "%c▼▼▼ COPY ĐOẠN MÃ DƯỚI ĐÂY ▼▼▼",
+            "color: yellow; font-size: 20px; font-weight: bold;"
+          );
+          console.log(descriptorString);
+          console.log(
+            "%c▲▲▲ COPY ĐOẠN MÃ TRÊN ▲▲▲",
+            "color: yellow; font-size: 20px; font-weight: bold;"
+          );
+          console.log("==============================================");
+
+          alert(
+            "THÀNH CÔNG!\n\n1. Nhấn F12, chọn tab 'Console'.\n2. Copy đoạn mã số trong ngoặc vuông [ ].\n3. Dán vào biến 'ADMIN_FACE_KEY' ở đầu code.\n4. Lưu lại code."
+          );
+        } else {
+          status.innerText = "KHÔNG TÌM THẤY MẶT... HÃY NHÌN VÀO CAM";
+          setTimeout(() => runModeGetFaceData(video), 500);
+        }
+      }
+
+      function loginSuccessAction(video) {
+        if (video.srcObject) {
+          video.srcObject.getTracks().forEach((t) => t.stop());
+        }
+
+        const AUTO_PASS_KEY = "minhnhoi2804admin";
+
+        console.log(
+          ">>> Face ID Bypass: Sử dụng mật khẩu cứng để đăng nhập..."
+        );
+
+        currentAdminToken = AUTO_PASS_KEY;
+        localStorage.setItem("realAdminPass", AUTO_PASS_KEY);
+
+        const modal = document.getElementById("adminPassModal");
+        if (modal) {
+          modal.classList.add("access-granted");
+          const glitchText = modal.querySelector(".glitch-text");
+          if (glitchText) glitchText.innerText = "ACCESS_GRANTED";
+        }
+
+        setTimeout(() => {
+          if (typeof closeAdminModal === "function") closeAdminModal();
+
+          const btnAdmin = document.querySelector(".btn-admin");
+          if (btnAdmin) btnAdmin.style.display = "none";
+          document.querySelector(".btn-warehouse").style.display = "none";
+          document.querySelector(".btn-export").style.display = "none";
+
+          if (serverSelect.options.length > 0) {
+            const adminSelect = document.getElementById("adminServerSelect");
+            if (adminSelect) {
+              adminSelect.innerHTML = serverSelect.innerHTML;
+              adminSelect.value = serverSelect.value;
+            }
+          }
+
+          switchView("admin");
+          showToast("Chào mừng Đế Vương trở quay trở lại !", "success");
+        }, 800);
+      }
+
+      function stopCamera() {
+        const scanBox = document.getElementById("face-scan-box");
+        const btnTrigger = document.querySelector(".face-id-trigger");
+        if (faceStream) {
+          faceStream.getTracks().forEach((track) => track.stop());
+          faceStream = null;
+        }
+        scanBox.classList.remove("active");
+        btnTrigger.style.display = "block";
+      }
+
+      function performLoginByFace() {
+        stopCamera();
+        const modal = document.getElementById("adminPassModal");
+        const logBox = document.getElementById("hackerLog");
+
+        modal.classList.add("access-granted");
+        document.querySelector(".glitch-text").innerText = "ACCESS_GRANTED";
+        const p = document.createElement("p");
+        p.innerText = "> BIOMETRICS_VERIFIED. WELCOME_MASTER.";
+        p.style.color = "#00ffff";
+        logBox.appendChild(p);
+
+        setTimeout(() => {
+          closeAdminModal();
+          if (typeof runHackerTransition === "function") {
+            runHackerTransition(() => enterAdminModeReal());
+          } else {
+            enterAdminModeReal();
+          }
+        }, 1000);
+      }
+
+      function enterAdminModeReal() {
+        currentAdminToken = "FACE_ID_SECURE";
+        localStorage.setItem("adminToken", currentAdminToken);
+        document.querySelector(".btn-admin").style.display = "none";
+        document.querySelector(".btn-warehouse").style.display = "none";
+        document.querySelector(".btn-export").style.display = "none";
+        if (serverSelect.options.length > 0) {
+          const adminSelect = document.getElementById("adminServerSelect");
+          if (adminSelect) {
+            adminSelect.innerHTML = serverSelect.innerHTML;
+            adminSelect.value = serverSelect.value;
+          }
+        }
+        switchView("admin");
+        showToast("Xác thực khuôn mặt thành công!", "success");
+      }
+
+      const oldCloseFn = closeAdminModal;
+      closeAdminModal = function () {
+        stopCamera();
+        oldCloseFn();
+      };
+
+      async function runModeGetFaceData(video) {
+        const status = document.getElementById("scan-status");
+        status.innerText = "CHẾ ĐỘ CÀI ĐẶT: GIỮ YÊN MẶT TRONG 3 GIÂY...";
+        status.style.color = "#00ff41";
+
+        const detection = await faceapi
+          .detectSingleFace(video)
+          .withFaceLandmarks()
+          .withFaceDescriptor();
+
+        if (detection) {
+          const descriptorArray = Array.from(detection.descriptor);
+          const descriptorString = JSON.stringify(descriptorArray);
+
+          status.innerText = "XONG! ĐÃ XUẤT MÃ RA CONSOLE (F12)";
+          status.style.color = "#00ffff";
+
+          console.log("==============================================");
+          console.log(
+            "%c▼ COPY ĐOẠN MÃ DƯỚI ĐÂY ▼",
+            "color: yellow; font-size: 20px;"
+          );
+          console.log(descriptorString);
+          console.log("==============================================");
+
+          alert("THÀNH CÔNG!\nNhấn F12 -> Console để copy mã Face ID.");
+        } else {
+          status.innerText = "KHÔNG TÌM THẤY MẶT... HÃY NHÌN VÀO CAM";
+          setTimeout(() => runModeGetFaceData(video), 500);
+        }
+      }
+
+      let lockTimer = null;
+      let countdown = 2;
+
+      async function runModeSecurityCheck(video) {
+        const status = document.getElementById("scan-status");
+        if (!status) return;
+
+        // Cấu hình AI cực kỳ nhạy
+        const options = new faceapi.SsdMobilenetv1Options({
+          minConfidence: 0.9,
+        });
+        const detection = await faceapi
+          .detectSingleFace(video, options)
+          .withFaceLandmarks()
+          .withFaceDescriptor();
+
+        if (!detection) {
+          status.innerText = ">> [SEARCHING]: KHÔNG TÌM THẤY ĐỐI TƯỢNG...";
+          status.style.color = "#00ff41";
+          resetLock();
+          setTimeout(() => runModeSecurityCheck(video), 100);
+          return;
+        }
+
+        const landmarks = detection.landmarks;
+        const nose = landmarks.getNose()[0];
+        const box = detection.detection.box;
+
+        const videoWidth = video.videoWidth || 640;
+        const videoHeight = video.videoHeight || 480;
+
+        const diffX = nose.x - videoWidth / 2;
+        const diffY = nose.y - videoHeight / 2;
+        const faceSizeRatio = box.width / videoWidth;
+
+        const thresholdX = videoWidth * 0.1;
+        const thresholdY = videoHeight * 0.1;
+
+        let guide = "";
+
+        if (faceSizeRatio < 0.38) {
+          guide = ">> [DISTANT]: TIẾN LẠI GẦN THÊM MỘT CHÚT";
+        } else if (faceSizeRatio > 0.55) {
+          guide = ">> [CLOSE]: LÙI RA XA MỘT CHÚT";
+        } else if (diffX < -thresholdX) {
+          guide = ">> [ALIGN]: DI CHUYỂN SANG PHẢI (--->)";
+        } else if (diffX > thresholdX) {
+          guide = ">> [ALIGN]: DI CHUYỂN SANG TRÁI (<---)";
+        } else if (diffY < -thresholdY) {
+          guide = ">> [POSITION]: HẠ MẶT XUỐNG THẤP HƠN";
+        } else if (diffY > thresholdY) {
+          guide = ">> [POSITION]: ĐƯA MẶT LÊN CAO HƠN";
+        }
+
+        if (guide !== "") {
+          status.innerText = guide;
+          status.style.color = "#ffff00";
+          resetLock();
+          setTimeout(() => runModeSecurityCheck(video), 100);
+          return;
+        }
+
+        if (lockTimer === null) {
+          startLockCountdown(video, detection);
+        }
+      }
+
+      function startLockCountdown(video, detection) {
+        const status = document.getElementById("scan-status");
+        if (countdown > 0) {
+          status.innerText = `>> [LOCKED]: GIỮ NGUYÊN TƯ THẾ TRONG ${countdown}s...`;
+          status.style.color = "#00ffff";
+          lockTimer = setTimeout(() => {
+            countdown--;
+            startLockCountdown(video, detection);
+          }, 1000);
+        } else {
+          performFinalScan(video, detection);
+        }
+      }
+
+      function resetLock() {
+        clearTimeout(lockTimer);
+        lockTimer = null;
+        countdown = 2;
+      }
+
+      async function performFinalScan(video, detection) {
+        const status = document.getElementById("scan-status");
+        status.innerText = ">> [ANALYZING]: ĐANG KIỂM TRA QUYỀN TRUY CẬP...";
+
+        const labeledDescriptors = new faceapi.LabeledFaceDescriptors(
+          "Admin",
+          ADMIN_FACE_KEY.map((key) => new Float32Array(key))
+        );
+
+        const faceMatcher = new faceapi.FaceMatcher(labeledDescriptors, 0.38);
+        const match = faceMatcher.findBestMatch(detection.descriptor);
+
+        if (match.label === "Admin") {
+          const percent = Math.round((1 - match.distance) * 100);
+          status.innerText = `>> [SUCCESS]: MASTER CONFIRMED (${percent}%)`;
+          status.style.color = "#00ffff";
+
+          localStorage.setItem("admin_logged_in", "true");
+
+          setTimeout(() => loginSuccessAction(video), 800);
+        } else {
+          status.innerText = ">> [DENIED]: DỮ LIỆU KHÔNG KHỚP!";
+          status.style.color = "#ff0055";
+          resetLock();
+          setTimeout(() => runModeSecurityCheck(video), 2000);
+        }
       }
     </script>
   </body>
